@@ -6,6 +6,18 @@ Created on Thu Sep 11 09:16:57 2025
 @author: david
 """
 
+import copy
+import random
+import math
+
+def bot_check(moves,hand):
+    if(len(hand) != 5):
+            print("Error: bot doesnt have 5 dice")
+            return
+    if(moves[-1] == "Challenge"):
+            print("Error: last move is Challenge, game should have been over.")
+            return
+
 class RandomBot:
     
     name = "randombot"
@@ -29,7 +41,85 @@ class RandomBot:
             return "Challenge"
         #otherwise just raise by 1 of the same number
         return [moves[-1][0]+1,moves[-1][1]]
-        
+
+
+class Fixed2Bot:
+    
+    name = "fixed2bot"
+    
+    def calc_move(self, moves: list, hand: list):
+        if len(moves) == 0: return [2, 6]
+        bot_check(moves, hand)
+        # Always play [2, 6] if it's a valid move
+        if len(moves) == 0 or (moves[-1] != "Challenge" and (moves[-1][0] < 2 or (moves[-1][0] == 2 and moves[-1][1] < 6))):
+            return [2, 6]
+        # Otherwise, challenge
+        return "Challenge"
+
+
+
+class Fixed3Bot:
+    
+    name = "fixed3bot"
+    
+    def calc_move(self, moves: list, hand: list):
+        if len(moves) == 0: return [3, 6]
+        bot_check(moves, hand)
+        # Always play [3, 6] if it's a valid move
+        if len(moves) == 0 or (moves[-1] != "Challenge" and (moves[-1][0] < 3 or (moves[-1][0] == 3 and moves[-1][1] < 6))):
+            return [3, 6]
+        # Otherwise, challenge
+        return "Challenge"
+    
+    
+class PlusOneBot:
+    
+    name = "plusonebot"
+    
+    def calc_move(self, moves: list, hand: list):
+        if len(moves) == 0:
+            return [1, 1]
+        bot_check(moves, hand)
+        if moves[-1] == "Challenge":
+            print("Error: last move is Challenge, game should have been over.")
+            return
+        if(hand.count(moves[-1][1])+5 < moves[-1][0]): 
+            #maybe here i put <=?
+            return "Challenge"
+        if moves[-1][1] == 6:
+            return [moves[-1][0]+1,1]
+        return [moves[-1][0],moves[-1][1] +1]  
+
+class ProbaBot:
+    
+    name = "probabot"
+    
+    def calc_move(self, moves: list, hand: list):
+        if len(moves) == 0:
+            # Start with a safe bid: 1 of the most common value in hand
+            most_common = max(set(hand), key=hand.count)
+            return [1, most_common]
+        bot_check(moves, hand)
+        if moves[-1] == "Challenge":
+            print("Error: last move is Challenge, game should have been over.")
+            return
+
+        quantity, value = moves[-1]
+        my_count = hand.count(value)
+        unknown_dice = 5  # opponent's dice
+
+        # Calculate probability at least 'quantity' dice show 'value'
+        # Binomial probability: sum of probabilities for having enough in unknown dice
+        prob = 0.0
+        for k in range(max(0, quantity - my_count), unknown_dice + 1):
+            comb = math.comb(unknown_dice, k)
+            prob += comb * (1/6)**k * (5/6)**(unknown_dice - k)
+
+        if prob < 0.01:
+            return "Challenge"
+        else:
+            return [quantity + 1, value]
+
 class ProbabilityBot:
     
     name = "probabilitybot"
@@ -75,7 +165,9 @@ class ProbabilityBot:
 #        print(p_him_false)
         best_p = p_him_false
         best_bid = [-1, -1]
-        current_bid = moves[-1]
+        current_bid = [0, 0]
+        current_bid[0] = moves[-1][0]
+        current_bid[1] = moves[-1][1]
         for i in range(6):
             current_bid[1] += 1
             if current_bid[1] == 7:
