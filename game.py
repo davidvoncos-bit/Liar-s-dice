@@ -8,7 +8,6 @@ def bot_check(moves,hand):
     if(moves[-1] == "Challenge"):
             raise ValueError("Error: last move is Challenge, game should have been over.")
 
-
 class Game:
     def __init__(self, p1:  RandomBot, p2: RandomBot, hand1: list,hand2: list, turn:int = 0, moves: list = []):
         self.p1 = p1
@@ -56,6 +55,9 @@ class Game:
         
         #print("Duljina ",len(self.moves))
         if((self.hand1+self.hand2).count(self.moves[-2][1]) < self.moves[-2][0]):
+#            print("YOU HAVE LIED", (self.turn-1)%2)
+#            print(self.hand1, self.hand2, self.hand1 + self.hand2)
+#            print(self.moves)
             return (self.turn-1)%2
         else:
             return self.turn%2
@@ -87,6 +89,9 @@ def play_random_games(number_of_rounds = 100, p1 = RandomBot(), p2 = RandomBot()
     for i in range(number_of_rounds):
         hand1 = [ random.randint(1,6) for _ in range(5)]
         hand2 = [ random.randint(1,6) for _ in range(5)]
+        if loud:
+            print(p1.name, hand1)
+            print(p2.name, hand2)
         g = Game(p1, p2, hand1, hand2)
         g.play_game(loud)
         if(g.winner() == 0):
@@ -102,6 +107,9 @@ def play_random_games(number_of_rounds = 100, p1 = RandomBot(), p2 = RandomBot()
     for i in range(number_of_rounds):
         hand1 = [ random.randint(1,6) for _ in range(5)]
         hand2 = [ random.randint(1,6) for _ in range(5)]
+        if loud:
+            print(p2.name, hand2)
+            print(p1.name, hand1)
         g = Game(p2, p1, hand2, hand1)
         g.play_game(loud)
         if(g.winner() == 0):
@@ -119,7 +127,7 @@ handr1 = [ random.randint(1,6) for _ in range(5)]
 handr2 = [ random.randint(1,6) for _ in range(5)]
 
 #making two random bots       
-p1 = RandomBot()
+p1 = ProbaBot()
 p2 = ProbabilityBot()
 
 hand1 = [1,2,3,4,5]
@@ -134,7 +142,7 @@ g.play_game(loud = 1)
 """
 
 
-play_random_games(number_of_rounds = 10000, p1 = RandomBot(), p2 = ProbabilityBot(), loud = 0)
+play_random_games(number_of_rounds = 10000, p1 = ProbaBot(), p2 = ProbabilityBot(), loud = 0)
 
         
     
