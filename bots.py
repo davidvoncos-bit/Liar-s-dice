@@ -209,10 +209,10 @@ class TrustingBot:
         # if not then try smth else or Challenge if its a high number     
         if(random.randint(0,1) == 1):
             if(hand.count(moves[-1][1]) > 0):
-                return [hand.count(moves[-1][1]) + moves[-1][0]]
+                return [hand.count(moves[-1][1]) + moves[-1][0], moves[-1][1]]
             else:
                 #you just bluff him and challenge him next move
-                return [1 + moves[-1][0]]
+                return [1 + moves[-1][0], moves[-1][1]]
 
         #we believe he has his bid - 1, now if he have none we challenge
         #he believes we have 1 if theres no previous bids
@@ -225,6 +225,7 @@ class TrustingBot:
                 if(hand.count(i) > moves[-1][0] or (hand.count(i) == moves[-1][0] and i>moves[-1][1])):
                     #play it safe
                     return [hand.count(i),i]
+            return [moves[-1][0]+1,moves[-1][1]]
             
         else:
             return [moves[-1][0]-1+hand.count(moves[-1][1]),moves[-1][1]]

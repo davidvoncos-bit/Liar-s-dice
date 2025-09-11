@@ -16,6 +16,8 @@ class Game:
     def play_nxt_move(self):
         if(self.turn % 2):
             move = self.p2.calc_move(self.moves,self.hand2)
+            if(move != "Challenge" and (isinstance(move,list)== False or len(move)!=2)):
+                raise ValueError("YOU PLAYED AND INVALID MOVE: {move}")
             if (move != "Challenge" and len(self.moves) > 0):
                 cond = ((move[0] > self.moves[-1][0]) or (move[0] == self.moves[-1][0] and move[1] > self.moves[-1][1]))
                 if(cond == False):
@@ -26,6 +28,8 @@ class Game:
             self.moves.append(self.p2.calc_move(self.moves,self.hand2))
         else:
             move = self.p1.calc_move(self.moves,self.hand1)
+            if(move != "Challenge" and (isinstance(move,list)== False or len(move)!=2)):
+                raise ValueError("YOU PLAYED AND INVALID MOVE: {move}")
             if (move != "Challenge" and len(self.moves) > 0):
                 cond = ((move[0] > self.moves[-1][0]) or (move[0] == self.moves[-1][0] and move[1] > self.moves[-1][1]))
                 if(cond == False):
