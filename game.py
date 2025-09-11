@@ -25,7 +25,7 @@ class Game:
                 if(cond == False):
                     raise ValueError("INVALID MOVE")
             else:
-                if(move == "Challenge"):
+                if(move == "Challenge" and len(self.moves) == 0):
                     raise ValueError("You cant challenge on the first move.")
             self.moves.append(self.p2.calc_move(self.moves,self.hand2))
         else:
@@ -35,7 +35,7 @@ class Game:
                 if(cond == False):
                     raise ValueError("INVALID MOVE")
             else:
-                if(move == "Challenge"):
+                if(move == "Challenge" and len(self.moves) == 0):
                     raise ValueError("You cant challenge on the first move.")
             self.moves.append(self.p1.calc_move(self.moves,self.hand1))
 
