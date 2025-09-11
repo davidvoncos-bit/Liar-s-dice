@@ -4,11 +4,9 @@ from bots import *
 
 def bot_check(moves,hand):
     if(len(hand) != 5):
-            print("Error: bot doesnt have 5 dice")
-            return
+            raise ValueError("Error: bot doesnt have 5 dice")
     if(moves[-1] == "Challenge"):
-            print("Error: last move is Challenge, game should have been over.")
-            return
+            raise ValueError("Error: last move is Challenge, game should have been over.")
 
 
 class Game:
@@ -22,8 +20,24 @@ class Game:
 
     def play_nxt_move(self):
         if(self.turn % 2):
+            move = self.p2.calc_move(self.moves,self.hand2)
+            if (len(self.moves) > 0):
+                cond = move[0] > self.moves[-1][0] or (move[0] == self.moves[-1][0] and move[1] > self.moves[-1][1])
+                if(cond == False):
+                    raise ValueError("INVALID MOVE")
+            else:
+                if(move == "Challenge"):
+                    raise ValueError("You cant challenge on the first move.")
             self.moves.append(self.p2.calc_move(self.moves,self.hand2))
         else:
+            move = self.p1.calc_move(self.moves,self.hand1)
+            if (len(self.moves) > 0):
+                cond = move[0] > self.moves[-1][0] or (move[0] == self.moves[-1][0] and move[1] > self.moves[-1][1])
+                if(cond == False):
+                    raise ValueError("INVALID MOVE")
+            else:
+                if(move == "Challenge"):
+                    raise ValueError("You cant challenge on the first move.")
             self.moves.append(self.p1.calc_move(self.moves,self.hand1))
 
         self.turn+=1
