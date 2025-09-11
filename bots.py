@@ -185,6 +185,9 @@ class ProbabilityBot:
         return best_bid
     
 class TrustingBot:
+
+    name = "Trusting bot"
+
     def calc_move(self,moves: list,hand: list):
         if(len(moves) == 0):
             return [hand.count(6)+1, 6]
