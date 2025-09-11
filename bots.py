@@ -183,4 +183,48 @@ class ProbabilityBot:
 #        print("im playing")
         return best_bid
     
+class TrustingBot:
+    def calc_move(self,moves: list,hand: list):
+        if(len(moves) == 0):
+            return [hand.count(6)+1, 6]
         
+        bot_check(moves,hand)
+        #line above doesnt matter
+        
+        if(moves[-1][0] == 1):
+            return [max(2,hand.count(moves[-1][1])+1),moves[-1][1]]
+        #i%2 player makes the ith move (starting from zero)
+        to_play = len(moves)%2
+        for i in  range(len(moves)-1):
+            if(moves[i][0] > 1 and to_play != i%2 and moves[i][1] == moves[-1][1]):
+                #if he already bid the same die once, then challenge him
+                return "Challenge"
+            if(moves[i][0] > 1 and to_play == i%2 and moves[i][1] == moves[-1][1]):
+                #if he tries to raise me on the same number, always challenge him
+                return "Challenge"
+
+        #we assume theres 50 - 50 chance that opponent bids either their
+        #number of dice or number of dice + 1 
+        #in the first case, if we have at least one die, we bid +1
+        # if not then try smth else or Challenge if its a high number     
+        if(random.randint(0,1) == 1):
+            if(hand.count(moves[-1][1]) > 0):
+                return [hand.count(moves[-1][1]) + moves[-1][0]]
+            else:
+                #you just bluff him and challenge him next move
+                return [1 + moves[-1][0]]
+
+        #we believe he has his bid - 1, now if he have none we challenge
+        #he believes we have 1 if theres no previous bids
+        if (hand.count(moves[-1][1]) == 0):
+            return "Challenge"
+        elif (hand.count(moves[-1][1]) == 1):
+            #needs a fix
+            #we need to do something else, try to bluff
+            for i in hand:
+                if(hand.count(i) > moves[-1][0] or (hand.count(i) == moves[-1][0] and i>moves[-1][1])):
+                    #play it safe
+                    return [hand.count(i),i]
+            
+        else:
+            return [moves[-1][0]-1+hand.count(moves[-1][1]),moves[-1][1]]
