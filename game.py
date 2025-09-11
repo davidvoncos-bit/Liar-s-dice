@@ -2,11 +2,7 @@ import copy
 import random
 from bots import *
 
-def bot_check(moves,hand):
-    if(len(hand) != 5):
-            raise ValueError("Error: bot doesnt have 5 dice")
-    if(moves[-1] == "Challenge"):
-            raise ValueError("Error: last move is Challenge, game should have been over.")
+
 
 class Game:
     def __init__(self, p1:  RandomBot, p2: RandomBot, hand1: list,hand2: list, turn:int = 0, moves: list = []):
@@ -21,7 +17,7 @@ class Game:
         if(self.turn % 2):
             move = self.p2.calc_move(self.moves,self.hand2)
             if (move != "Challenge" and len(self.moves) > 0):
-                cond = move[0] > self.moves[-1][0] or (move[0] == self.moves[-1][0] and move[1] > self.moves[-1][1])
+                cond = ((move[0] > self.moves[-1][0]) or (move[0] == self.moves[-1][0] and move[1] > self.moves[-1][1]))
                 if(cond == False):
                     raise ValueError("INVALID MOVE")
             else:
@@ -31,7 +27,7 @@ class Game:
         else:
             move = self.p1.calc_move(self.moves,self.hand1)
             if (move != "Challenge" and len(self.moves) > 0):
-                cond = move[0] > self.moves[-1][0] or (move[0] == self.moves[-1][0] and move[1] > self.moves[-1][1])
+                cond = ((move[0] > self.moves[-1][0]) or (move[0] == self.moves[-1][0] and move[1] > self.moves[-1][1]))
                 if(cond == False):
                     raise ValueError("INVALID MOVE")
             else:
