@@ -115,7 +115,7 @@ class ProbaBot:
             comb = math.comb(unknown_dice, k)
             prob += comb * (1/6)**k * (5/6)**(unknown_dice - k)
 
-        if prob < 0.01:
+        if prob < 0.1:
             return "Challenge"
         else:
             return [quantity + 1, value]
@@ -175,15 +175,19 @@ class ProbabilityBot:
                 current_bid[0] += 1
 #            print(current_bid, self.chance_correct(current_bid[0] - hand.count(current_bid[1])))
             if self.chance_correct(current_bid[0] - hand.count(current_bid[1])) > best_p:
-                best_bid = current_bid
+                best_bid[0] = current_bid[0]
+                best_bid[1] = current_bid[1]
                 best_p = self.chance_correct(current_bid[0] - hand.count(current_bid[1]))
-#        print(best_bid)
+#        print(best_bid, best_p)
         if best_bid[0] == -1:
             return "Challenge"
 #        print("im playing")
         return best_bid
     
 class TrustingBot:
+    
+    name = "trustingbot"
+    
     def calc_move(self,moves: list,hand: list):
         if(len(moves) == 0):
             return [hand.count(6)+1, 6]
