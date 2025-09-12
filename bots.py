@@ -206,14 +206,23 @@ class TrustingBot:
     name = "Trusting bot"
 
     def calc_move(self,moves: list,hand: list):
+        mx = 1
+        for i in hand:
+            if(hand.count(i)>= hand.count(mx)):
+                mx=i
+            
         if(len(moves) == 0):
-            return [hand.count(6)+1, 6]
+            return [hand.count(mx),mx]
         
         bot_check(moves,hand)
         #line above doesnt matter
-        
+        hand.sort()
+        mx = 1
         if(moves[-1][0] == 1):
-            return [max(2,hand.count(moves[-1][1])+1),moves[-1][1]]
+            for i in hand:
+                if(hand.count(i)>= hand.count(mx)):
+                    mx=i
+            return [max(2,hand.count(mx)),mx]
         #i%2 player makes the ith move (starting from zero)
         to_play = len(moves)%2
         for i in  range(len(moves)-1):
@@ -228,13 +237,13 @@ class TrustingBot:
         #number of dice or number of dice + 1 
         #in the first case, if we have at least one die, we bid +1
         # if not then try smth else or Challenge if its a high number     
-        if(random.randint(0,1) == 2):
+        if(random.randint(0,1) == 1):
             if(hand.count(moves[-1][1]) > 0):
                 return [hand.count(moves[-1][1]) + moves[-1][0], moves[-1][1]]
             else:
-                #you just bluff him and challenge him next move
+                #this is the case where i think he got it right
+                #return [max(hand.count(mx),moves[-1][0]+1),mx]
                 return "Challenge"
-
         #we believe he has his bid - 1, now if he have none we challenge
         #he believes we have 1 if theres no previous bids
         if (hand.count(moves[-1][1]) == 0):
@@ -246,7 +255,45 @@ class TrustingBot:
                 if(hand.count(i) > moves[-1][0] or (hand.count(i) == moves[-1][0] and i>moves[-1][1])):
                     #play it safe
                     return [hand.count(i),i]
-            return [moves[-1][0]+1,moves[-1][1]]
+            if(mx > moves[-1][1]):
+                return [moves[-1][1],mx]
+            
+            return [moves[-1][0]+1,mx]
             
         else:
             return [moves[-1][0]-1+hand.count(moves[-1][1]),moves[-1][1]]
+        
+class BluffinBot:
+
+    name = "Bluffing bot"
+
+    def calc_move(self, moves: list,hand: list):
+        mn = 1
+        hand.sort()
+        for i in hand:
+            if(hand.count(i) == 0):
+                mn = i
+        mx = 1
+        for i in hand:
+            if(hand.count(i)>=hand.count(mx)):
+                mx=i
+
+        p = 0.4
+        x = random.choices([0,1], weights = [p,1-p])[0]
+
+        if(len(moves) == 0):
+            if(x == 0):
+                return [2,mn]
+            else:
+                return [hand.count(mx),mx]
+        
+        if(moves[-1][0] == 1):
+            return [2,mx]
+
+        bot_check(moves,hand)
+
+
+        
+            
+            
+
