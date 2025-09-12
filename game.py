@@ -148,6 +148,7 @@ def play_against_human(number_of_rounds, bot, silent):
     botwins = 0
     print("You go first:")
     for i in range(number_of_rounds):
+        print("\n─────────────── ROUND {} ───────────────".format(i + 1))
         hand1 = [ random.randint(1,6) for _ in range(5)]
         hand2 = [ random.randint(1,6) for _ in range(5)]
         print("🃏 Your hand:", sorted(hand1))
@@ -183,7 +184,7 @@ g.play_game(loud = 1)
 
 
 play_random_games(number_of_rounds = 10000, p1 = TrustingBot(), p2 = ProbabilityBot(), loud = 0)
-play_against_human(number_of_rounds = 3, bot = FastBot(), silent = 1)
+play_against_human(number_of_rounds = 1, bot = FastBot(), silent = 1)
 
         
     
