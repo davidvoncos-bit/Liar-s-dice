@@ -25,7 +25,7 @@ class Game:
             else:
                 if(move == "Challenge" and len(self.moves) == 0):
                     raise ValueError("You cant challenge on the first move.")
-            self.moves.append(self.p2.calc_move(self.moves,self.hand2))
+            self.moves.append(move)
         else:
             move = self.p1.calc_move(self.moves,self.hand1)
             if(move != "Challenge" and (isinstance(move,list)== False or len(move)!=2)):
@@ -37,7 +37,7 @@ class Game:
             else:
                 if(move == "Challenge" and len(self.moves) == 0):
                     raise ValueError("You cant challenge on the first move.")
-            self.moves.append(self.p1.calc_move(self.moves,self.hand1))
+            self.moves.append(move)
 
         self.turn+=1
     
@@ -68,6 +68,7 @@ class Game:
             self.play_nxt_move()
             if loud:
                 if (self.turn+1)%2 == 0:
+                    if self.p1.name != "you": print("🤖", end = ' ')
                     print(self.p1.name + " played: ",end='')
                 else:
                     print(self.p2.name + " played: ",end='')
@@ -76,6 +77,7 @@ class Game:
                 else:
                     print(self.moves[-1][1], " exists ", self.moves[-1][0], " times.")
         if loud:
+#            print(self.moves)
             if self.winner() == 0:
                 print("winner is: " + self.p1.name)
             else:
@@ -119,6 +121,34 @@ def play_random_games(number_of_rounds = 100, p1 = RandomBot(), p2 = RandomBot()
     print(p2.name + " won: ", p2wins, "games, with " + str(100 * p2wins/number_of_rounds) + "%")
 
 
+def play_against_human(number_of_rounds, bot):
+    botwins = 0
+    print("🤖 " + bot.name + " goes first")
+    for i in range(number_of_rounds):
+        print("\n─────────────── ROUND {} ───────────────".format(i + 1))
+        hand1 = [ random.randint(1,6) for _ in range(5)]
+        hand2 = [ random.randint(1,6) for _ in range(5)]
+        print("🃏 Your hand:", sorted(hand2))
+        g = Game(bot, HumanBot(), hand1, hand2)
+        g.play_game(1)
+        print("🤖 " + bot.name + " hand:", hand1)
+        if g.winner() == 0:
+            botwins += 1
+    print("You won " + str(number_of_rounds - botwins) + "/" + str(number_of_rounds))
+    
+    botwins = 0
+    print("You go first:")
+    for i in range(number_of_rounds):
+        hand1 = [ random.randint(1,6) for _ in range(5)]
+        hand2 = [ random.randint(1,6) for _ in range(5)]
+        print("🃏 Your hand:", sorted(hand1))
+        g = Game(HumanBot(), bot, hand1, hand2)
+        g.play_game(1)
+        print("🤖 " + bot.name + " hand:", hand2)
+        if g.winner() == 1:
+            botwins += 1
+    print("You won " + str(number_of_rounds - botwins) + "/" + str(number_of_rounds))
+    
 
 """
 
@@ -142,7 +172,8 @@ g.play_game(loud = 1)
 """
 
 
-play_random_games(number_of_rounds = 10000, p1 = ProbaBot(), p2 = ProbabilityBot(), loud = 0)
+play_random_games(number_of_rounds = 10000, p1 = TrustingBot(), p2 = ProbabilityBot(), loud = 0)
+play_against_human(number_of_rounds = 3, bot = ProbabilityBot())
 
         
     

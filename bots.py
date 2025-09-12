@@ -18,6 +18,23 @@ def bot_check(moves,hand):
             print("Error: last move is Challenge, game should have been over.")
             return
 
+class HumanBot():
+    
+    name = "you"
+    
+    def calc_move(self,moves:list, hand: list):
+        if(len(hand) != 5):
+            print("Error: bot doesnt have 5 dice")
+            return
+        if(len(moves) != 0 and moves[-1] == "Challenge"):
+            print("Error: last move is Challenge, game should have been over.")
+            return
+        print("👉 Your turn! Enter bid:")
+        vrati=list(map(int,input().split()))
+        if vrati[0] == -1: return "Challenge"
+        return vrati
+    
+
 class RandomBot:
     
     name = "randombot"
@@ -211,12 +228,12 @@ class TrustingBot:
         #number of dice or number of dice + 1 
         #in the first case, if we have at least one die, we bid +1
         # if not then try smth else or Challenge if its a high number     
-        if(random.randint(0,1) == 1):
+        if(random.randint(0,1) == 2):
             if(hand.count(moves[-1][1]) > 0):
                 return [hand.count(moves[-1][1]) + moves[-1][0], moves[-1][1]]
             else:
                 #you just bluff him and challenge him next move
-                return [1 + moves[-1][0], moves[-1][1]]
+                return "Challenge"
 
         #we believe he has his bid - 1, now if he have none we challenge
         #he believes we have 1 if theres no previous bids
