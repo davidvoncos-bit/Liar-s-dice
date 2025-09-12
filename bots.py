@@ -37,7 +37,7 @@ class HumanBot():
 
 class RandomBot:
     
-    name = "randombot"
+    name = "Random Bot"
     
     def calc_move(self,moves:list, hand: list):
         if(len(hand) != 5):
@@ -62,7 +62,7 @@ class RandomBot:
 
 class Fixed2Bot:
     
-    name = "fixed2bot"
+    name = "Fixed2 Bot"
     
     def calc_move(self, moves: list, hand: list):
         if len(moves) == 0: return [2, 6]
@@ -77,7 +77,7 @@ class Fixed2Bot:
 
 class Fixed3Bot:
     
-    name = "fixed3bot"
+    name = "Fixed3 Bot"
     
     def calc_move(self, moves: list, hand: list):
         if len(moves) == 0: return [3, 6]
@@ -91,7 +91,7 @@ class Fixed3Bot:
     
 class PlusOneBot:
     
-    name = "plusonebot"
+    name = "Plus One Bot"
     
     def calc_move(self, moves: list, hand: list):
         if len(moves) == 0:
@@ -109,7 +109,7 @@ class PlusOneBot:
 
 class ProbaBot:
     
-    name = "probabot"
+    name = "Proba Bot"
     
     def calc_move(self, moves: list, hand: list):
         if len(moves) == 0:
@@ -136,10 +136,33 @@ class ProbaBot:
             return "Challenge"
         else:
             return [quantity + 1, value]
+        
+
+class FastBot:
+    
+    name = "Fast Bot"
+    
+    def calc_move(self, moves: list, hand: list): 
+        # Only call bot_check if moves is not empty 
+        if moves: 
+            bot_check(moves, hand)
+
+        # Define most common strongest dice in hand 
+        counts = {v: hand.count(v) for v in set(hand)} 
+        max_count = max(counts.values()) 
+        most_common_values = [v for v, c in counts.items() if c == max_count] 
+        most_common = max(most_common_values) 
+        
+        # Always play most common +1 if possible 
+        if len(moves) == 0 or (moves[-1] != "Challenge" and (moves[-1][0] < max_count + 1 or (moves[-1][0] == max_count + 1 and moves[-1][1] < most_common))): 
+            return [max_count + 1, most_common] 
+        
+        # Otherwise, challenge 
+        return "Challenge"
 
 class ProbabilityBot:
     
-    name = "probabilitybot"
+    name = "Probability Bot"
     
     def chance_correct(self, number):
         if number >= 6:
@@ -244,6 +267,7 @@ class TrustingBot:
                 #this is the case where i think he got it right
                 #return [max(hand.count(mx),moves[-1][0]+1),mx]
                 return "Challenge"
+        
         #we believe he has his bid - 1, now if he have none we challenge
         #he believes we have 1 if theres no previous bids
         if (hand.count(moves[-1][1]) == 0):
@@ -291,6 +315,7 @@ class BluffinBot:
             return [2,mx]
 
         bot_check(moves,hand)
+
 
 
         

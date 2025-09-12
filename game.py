@@ -173,7 +173,7 @@ g.play_game(loud = 1)
 
 
 play_random_games(number_of_rounds = 10000, p1 = TrustingBot(), p2 = ProbabilityBot(), loud = 0)
-play_against_human(number_of_rounds = 3, bot = ProbabilityBot())
+play_against_human(number_of_rounds = 3, bot = FastBot())
 
         
     
