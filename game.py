@@ -142,7 +142,7 @@ g.play_game(loud = 1)
 """
 
 
-play_random_games(number_of_rounds = 10000, p1 = ProbaBot(), p2 = ProbabilityBot(), loud = 0)
+play_random_games(number_of_rounds = 10000, p1 = ProbabilityBot(), p2 = TrustingBot(), loud = 0)
 
         
     
